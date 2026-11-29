@@ -6,12 +6,6 @@ import { expect, it, vi } from 'vitest'
 
 vi.mock('./BooksAPI', () => ({ getAll: async () => [] }))
 
-/** 
- This course is not designed to teach Test Driven Development. 
- Feel free to use this file to test your application, but it 
- is not required.
-**/
-
 it('renders the bookshelf', async () => {
   const div = document.createElement('div')
   const root = createRoot(div)
@@ -24,5 +18,3 @@ it('renders the bookshelf', async () => {
     delete globalThis.IS_REACT_ACT_ENVIRONMENT
   }
 })
-
-
