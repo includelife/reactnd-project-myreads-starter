@@ -4,8 +4,11 @@ const api = "https://reactnd-books-api.udacity.com"
 
 // Generate a unique token for storing your bookshelf data on the backend server.
 let token = localStorage.token
-if (!token)
-  token = localStorage.token = Math.random().toString(36).substr(-8)
+if (!token) {
+  const randomBytes = crypto.getRandomValues(new Uint8Array(16))
+  token = Array.from(randomBytes, byte => byte.toString(16).padStart(2, '0')).join('')
+  localStorage.token = token
+}
 
 const headers = {
   'Accept': 'application/json',
